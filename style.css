@@ -1,0 +1,44 @@
+body {
+  font-family: system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+main { text-align: center; }
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 96px);
+  gap: 8px;
+  margin: 1rem auto;
+  width: max-content;
+}
+
+.cell {
+  width: 96px;
+  height: 96px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  border: 0;
+  border-radius: 12px;
+  background: #1e293b;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.cell:hover:not(:disabled) { background: #334155; }
+.cell.win { background: #14532d; }
+.cell:disabled { cursor: default; }
+
+#reset {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
