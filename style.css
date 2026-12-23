@@ -66,3 +66,21 @@ select {
   color: #e2e8f0;
 }
 #history { text-align: left; width: max-content; margin: 0 auto; color: #94a3b8; }
+
+#undo, #theme {
+  padding: 0.6rem 1.2rem;
+  margin-left: 0.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: #334155;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.light { background: #f8fafc; color: #0f172a; }
+body.light .cell { background: #e2e8f0; color: #0f172a; }
+body.light .cell:hover:not(:disabled) { background: #cbd5e1; }
+body.light .cell.win { background: #bbf7d0; }
+body.light label { color: #334155; }
+body.light #history, body.light #base-status { color: #64748b; }
+.cell:focus-visible { outline: 3px solid #0052ff; outline-offset: 2px; }
