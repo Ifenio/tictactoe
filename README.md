@@ -1,6 +1,6 @@
 # Tic-Tac-Toe on Base
 
-A small two-player tic-tac-toe game that runs in the browser.
+A small tic-tac-toe game with two-player and vs-computer (minimax) modes, move history, and a Base wallet connection with a Mainnet/Sepolia network selector that runs in the browser.
 Built by Ifenio as a learning project: plain HTML, CSS and JavaScript,
 no frameworks and no build step.
 
