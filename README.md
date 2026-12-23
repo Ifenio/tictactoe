@@ -32,3 +32,12 @@ wallet does not have it yet. No transaction is sent; connecting only
 reads your account address to show it on the page.
 
 Built while learning to build on Base: https://www.base.org/build
+
+## Features
+
+- Two-player or vs-computer mode, with easy, medium and hard
+  (minimax) difficulty
+- Move history, undo, score tracking across rounds
+- Keyboard navigation with the arrow keys
+- Light and dark themes, remembered between visits
+- Connect to Base Mainnet or Base Sepolia from the page
