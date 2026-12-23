@@ -9,7 +9,21 @@ const BASE_MAINNET = {
   blockExplorerUrls: ["https://basescan.org"],
 };
 
+const BASE_SEPOLIA = {
+  chainId: "0x14a34", // 84532
+  chainName: "Base Sepolia",
+  nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+  rpcUrls: ["https://sepolia.base.org"],
+  blockExplorerUrls: ["https://sepolia.basescan.org"],
+};
+
+function selectedNetwork() {
+  const select = document.getElementById("network");
+  return select && select.value === "sepolia" ? BASE_SEPOLIA : BASE_MAINNET;
+}
+
 async function connectToBase(statusEl) {
+  const network = selectedNetwork();
   if (!window.ethereum) {
     statusEl.textContent = "No wallet found. Install a wallet to connect to Base.";
     return;
@@ -17,13 +31,13 @@ async function connectToBase(statusEl) {
   try {
     await window.ethereum.request({
       method: "wallet_switchEthereumChain",
-      params: [{ chainId: BASE_MAINNET.chainId }],
+      params: [{ chainId: network.chainId }],
     });
   } catch (error) {
     if (error.code === 4902) {
       await window.ethereum.request({
         method: "wallet_addEthereumChain",
-        params: [BASE_MAINNET],
+        params: [network],
       });
     } else {
       throw error;
@@ -31,7 +45,7 @@ async function connectToBase(statusEl) {
   }
   const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
   const short = accounts[0].slice(0, 6) + "…" + accounts[0].slice(-4);
-  statusEl.textContent = "Connected to Base: " + short;
+  statusEl.textContent = "Connected to " + network.chainName + ": " + short;
 }
 
 document.addEventListener("DOMContentLoaded", () => {
