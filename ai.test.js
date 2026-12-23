@@ -1,5 +1,5 @@
 const assert = require("assert");
-const { bestMove, availableMoves } = require("./ai");
+const { bestMove, availableMoves, chooseMove } = require("./ai");
 
 assert.deepStrictEqual(availableMoves(["X", null, "O", null, null, null, null, null, null]), [1, 3, 4, 5, 6, 7, 8]);
 // AI takes the winning move.
@@ -15,4 +15,9 @@ while (!winner(board) && !isDraw(board)) {
   turn = turn === "X" ? "O" : "X";
 }
 assert.strictEqual(isDraw(board), true);
+// Easy mode picks a random available move (seeded here for the test).
+assert.strictEqual(chooseMove(["X", null, null, null, null, null, null, null, null], "O", "easy", () => 0), 1);
+// Hard mode is the minimax move.
+assert.strictEqual(chooseMove(["O", "O", null, "X", "X", null, null, null, null], "O", "hard"), 2);
+assert.strictEqual(chooseMove(Array(9).fill("X"), "O", "hard"), null);
 console.log("All AI tests passed.");
