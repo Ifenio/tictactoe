@@ -55,3 +55,14 @@ main { text-align: center; }
 }
 
 #base-status { color: #94a3b8; font-size: 0.9rem; }
+
+label { display: block; margin: 0.5rem 0; color: #cbd5e1; }
+select {
+  margin-left: 0.4rem;
+  padding: 0.35rem;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #e2e8f0;
+}
+#history { text-align: left; width: max-content; margin: 0 auto; color: #94a3b8; }
