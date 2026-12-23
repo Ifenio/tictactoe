@@ -1,4 +1,4 @@
-# Tic-Tac-Toe
+# Tic-Tac-Toe on Base
 
 A small two-player tic-tac-toe game that runs in the browser.
 Built by Ifenio as a learning project: plain HTML, CSS and JavaScript,
@@ -22,3 +22,13 @@ The game rules live in `game.js` as pure functions, covered by
 ```sh
 node game.test.js
 ```
+
+## Base connection
+
+The page includes a **Connect to Base** button. It switches your
+wallet to Base Mainnet (chain ID 8453, RPC https://mainnet.base.org,
+explorer https://basescan.org), adding the network first if your
+wallet does not have it yet. No transaction is sent; connecting only
+reads your account address to show it on the page.
+
+Built while learning to build on Base: https://www.base.org/build
