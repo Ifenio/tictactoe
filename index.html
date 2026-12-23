@@ -16,9 +16,18 @@
         <option value="computer">Vs computer (you are X)</option>
       </select>
     </label>
+    <label>Difficulty
+      <select id="difficulty">
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard" selected>Hard</option>
+      </select>
+    </label>
     <div id="board" role="grid" aria-label="Tic-tac-toe board"></div>
     <p id="score">X: 0 &middot; O: 0 &middot; Draws: 0</p>
     <button id="reset" type="button">New round</button>
+    <button id="undo" type="button">Undo move</button>
+    <button id="theme" type="button">Light theme</button>
     <label>Network
       <select id="network">
         <option value="mainnet">Base Mainnet</option>
