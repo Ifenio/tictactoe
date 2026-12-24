@@ -9,13 +9,30 @@ const undoEl = document.getElementById("undo");
 const themeEl = document.getElementById("theme");
 const streakEl = document.getElementById("streak");
 const shareEl = document.getElementById("share");
+const nameXEl = document.getElementById("name-x");
+const nameOEl = document.getElementById("name-o");
+const firstPlayerEl = document.getElementById("first-player");
+const soundEl = document.getElementById("sound");
+const resetScoreEl = document.getElementById("reset-score");
 
 let board = emptyBoard();
 let turn = "X";
-let score = { X: 0, O: 0, draws: 0 };
+let saved = defaultStats();
+try { saved = parseStats(localStorage.getItem("tictactoe-stats")); } catch (e) {}
+let score = saved.score;
 let history = [];
 let snapshots = [];
-let streak = { player: null, count: 0 };
+let streak = saved.streak;
+
+function playerName(player) {
+  const input = player === "X" ? nameXEl : nameOEl;
+  const name = input.value.trim();
+  return name ? name + " (" + player + ")" : player;
+}
+
+function saveStats() {
+  try { localStorage.setItem("tictactoe-stats", serializeStats(score, streak)); } catch (e) {}
+}
 
 function render() {
   const result = winner(board);
@@ -31,11 +48,12 @@ function render() {
     cell.addEventListener("click", () => play(index));
     boardEl.appendChild(cell);
   });
-  if (result) statusEl.textContent = result.player + " wins";
+  if (result) statusEl.textContent = playerName(result.player) + " wins";
   else if (isDraw(board)) statusEl.textContent = "Draw";
-  else statusEl.textContent = turn + " to move";
+  else statusEl.textContent = playerName(turn) + " to move";
   scoreEl.textContent =
-    "X: " + score.X + " · O: " + score.O + " · Draws: " + score.draws;
+    playerName("X") + ": " + score.X + " · " + playerName("O") + ": " +
+    score.O + " · Draws: " + score.draws;
   historyEl.innerHTML = history.map((h) => "<li>" + h + "</li>").join("");
   streakEl.textContent = streak.count > 1
     ? streak.player + " is on a " + streak.count + "-win streak"
@@ -58,11 +76,11 @@ function play(index) {
   if (!next) return;
   snapshots.push({ board, turn, history: history.slice(), score: { ...score }, streak: { ...streak } });
   board = next;
-  history.push(turn + " played cell " + (index + 1));
+  history.push(playerName(turn) + " played cell " + (index + 1));
   const result = winner(board);
-  if (result) { score[result.player] += 1; streak = updateStreak(streak, result.player); }
-  else if (isDraw(board)) { score.draws += 1; streak = updateStreak(streak, "draw"); }
-  else turn = turn === "X" ? "O" : "X";
+  if (result) { score[result.player] += 1; streak = updateStreak(streak, result.player); playWinSound(); saveStats(); }
+  else if (isDraw(board)) { score.draws += 1; streak = updateStreak(streak, "draw"); playDrawSound(); saveStats(); }
+  else { playMoveSound(); turn = turn === "X" ? "O" : "X"; }
   render();
   if (modeEl.value === "computer" && turn === "O" && !winner(board) && !isDraw(board)) {
     setTimeout(() => play(chooseMove(board, "O", difficultyEl.value)), 300);
@@ -71,9 +89,22 @@ function play(index) {
 
 resetEl.addEventListener("click", () => {
   board = emptyBoard();
-  turn = "X";
+  turn = firstPlayerEl.value;
   history = [];
   snapshots = [];
+  render();
+  if (modeEl.value === "computer" && turn === "O") {
+    setTimeout(() => play(chooseMove(board, "O", difficultyEl.value)), 300);
+  }
+});
+
+[nameXEl, nameOEl].forEach((el) => el.addEventListener("input", render));
+soundEl.addEventListener("change", () => setSoundEnabled(soundEl.checked));
+resetScoreEl.addEventListener("click", () => {
+  const fresh = defaultStats();
+  score = fresh.score;
+  streak = fresh.streak;
+  saveStats();
   render();
 });
 
@@ -91,6 +122,7 @@ undoEl.addEventListener("click", () => {
   history = snapshot.history;
   score = snapshot.score;
   streak = snapshot.streak;
+  saveStats();
   render();
 });
 
