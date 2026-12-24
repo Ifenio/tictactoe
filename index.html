@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tic-Tac-Toe on Base</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0052ff" />
 </head>
 <body>
   <main>
@@ -25,9 +28,11 @@
     </label>
     <div id="board" role="grid" aria-label="Tic-tac-toe board"></div>
     <p id="score">X: 0 &middot; O: 0 &middot; Draws: 0</p>
+    <p id="streak"></p>
     <button id="reset" type="button">New round</button>
     <button id="undo" type="button">Undo move</button>
     <button id="theme" type="button">Light theme</button>
+    <button id="share" type="button">Share result</button>
     <label>Network
       <select id="network">
         <option value="mainnet">Base Mainnet</option>
