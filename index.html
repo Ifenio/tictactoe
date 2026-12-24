@@ -12,13 +12,22 @@
 <body>
   <main>
     <h1>Tic-Tac-Toe</h1>
-    <p id="status">X to move</p>
+    <p id="status" aria-live="polite">X to move</p>
     <label>Mode
       <select id="mode">
         <option value="two-player">Two players</option>
         <option value="computer">Vs computer (you are X)</option>
       </select>
     </label>
+    <label>X name <input id="name-x" type="text" maxlength="16" placeholder="X" /></label>
+    <label>O name <input id="name-o" type="text" maxlength="16" placeholder="O" /></label>
+    <label>First player
+      <select id="first-player">
+        <option value="X">X</option>
+        <option value="O">O</option>
+      </select>
+    </label>
+    <label><input id="sound" type="checkbox" checked /> Sound effects</label>
     <label>Difficulty
       <select id="difficulty">
         <option value="easy">Easy</option>
@@ -33,6 +42,7 @@
     <button id="undo" type="button">Undo move</button>
     <button id="theme" type="button">Light theme</button>
     <button id="share" type="button">Share result</button>
+    <button id="reset-score" type="button">Reset score</button>
     <label>Network
       <select id="network">
         <option value="mainnet">Base Mainnet</option>
@@ -46,6 +56,8 @@
   </main>
   <script src="game.js"></script>
   <script src="ai.js"></script>
+  <script src="stats.js"></script>
+  <script src="sound.js"></script>
   <script src="script.js"></script>
   <script src="base.js"></script>
 </body>
