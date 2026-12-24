@@ -7,12 +7,15 @@ const historyEl = document.getElementById("history");
 const difficultyEl = document.getElementById("difficulty");
 const undoEl = document.getElementById("undo");
 const themeEl = document.getElementById("theme");
+const streakEl = document.getElementById("streak");
+const shareEl = document.getElementById("share");
 
 let board = emptyBoard();
 let turn = "X";
 let score = { X: 0, O: 0, draws: 0 };
 let history = [];
 let snapshots = [];
+let streak = { player: null, count: 0 };
 
 function render() {
   const result = winner(board);
@@ -34,6 +37,9 @@ function render() {
   scoreEl.textContent =
     "X: " + score.X + " · O: " + score.O + " · Draws: " + score.draws;
   historyEl.innerHTML = history.map((h) => "<li>" + h + "</li>").join("");
+  streakEl.textContent = streak.count > 1
+    ? streak.player + " is on a " + streak.count + "-win streak"
+    : "";
 }
 
 function onCellKeydown(event) {
@@ -50,12 +56,12 @@ function onCellKeydown(event) {
 function play(index) {
   const next = makeMove(board, index, turn);
   if (!next) return;
-  snapshots.push({ board, turn, history: history.slice(), score: { ...score } });
+  snapshots.push({ board, turn, history: history.slice(), score: { ...score }, streak: { ...streak } });
   board = next;
   history.push(turn + " played cell " + (index + 1));
   const result = winner(board);
-  if (result) score[result.player] += 1;
-  else if (isDraw(board)) score.draws += 1;
+  if (result) { score[result.player] += 1; streak = updateStreak(streak, result.player); }
+  else if (isDraw(board)) { score.draws += 1; streak = updateStreak(streak, "draw"); }
   else turn = turn === "X" ? "O" : "X";
   render();
   if (modeEl.value === "computer" && turn === "O" && !winner(board) && !isDraw(board)) {
@@ -84,6 +90,7 @@ undoEl.addEventListener("click", () => {
   turn = snapshot.turn;
   history = snapshot.history;
   score = snapshot.score;
+  streak = snapshot.streak;
   render();
 });
 
@@ -97,3 +104,19 @@ themeEl.addEventListener("click", () =>
 try {
   if (localStorage.getItem("tictactoe-theme") === "light") applyTheme(true);
 } catch (e) {}
+
+shareEl.addEventListener("click", async () => {
+  const text = shareText(score, streak);
+  try {
+    if (navigator.share) await navigator.share({ title: "Tic-Tac-Toe on Base", text });
+    else {
+      await navigator.clipboard.writeText(text);
+      shareEl.textContent = "Copied!";
+      setTimeout(() => { shareEl.textContent = "Share result"; }, 1500);
+    }
+  } catch (e) { /* user cancelled the share sheet */ }
+});
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
