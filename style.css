@@ -84,3 +84,17 @@ body.light .cell.win { background: #bbf7d0; }
 body.light label { color: #334155; }
 body.light #history, body.light #base-status { color: #64748b; }
 .cell:focus-visible { outline: 3px solid #0052ff; outline-offset: 2px; }
+
+#share {
+  padding: 0.6rem 1.2rem;
+  margin-left: 0.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: #0052ff;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+#streak { color: #facc15; font-weight: 600; min-height: 1.2em; }
+@keyframes pop { from { transform: scale(0.85); } to { transform: scale(1); } }
+.cell:not(:empty) { animation: pop 0.15s ease-out; }
