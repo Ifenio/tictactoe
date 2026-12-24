@@ -1,0 +1,12 @@
+{
+  "name": "Tic-Tac-Toe on Base",
+  "short_name": "TicTacToe",
+  "description": "A tic-tac-toe game with a Base wallet connection, built by Ifenio.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0052ff",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
