@@ -29,6 +29,20 @@ function makeMove(board, index, player) {
   return next;
 }
 
+function updateStreak(streak, result) {
+  if (result === "draw") return { player: null, count: 0 };
+  if (streak.player === result) return { player: result, count: streak.count + 1 };
+  return { player: result, count: 1 };
+}
+
+function shareText(score, streak) {
+  const base = "Tic-Tac-Toe on Base — X: " + score.X + ", O: " + score.O +
+    ", Draws: " + score.draws;
+  return streak.count > 1
+    ? base + ". " + streak.player + " is on a " + streak.count + "-win streak!"
+    : base + ".";
+}
+
 if (typeof module !== "undefined") {
-  module.exports = { LINES, emptyBoard, winner, isDraw, makeMove };
+  module.exports = { LINES, emptyBoard, winner, isDraw, makeMove, updateStreak, shareText };
 }
