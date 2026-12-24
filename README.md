@@ -40,4 +40,6 @@ Built while learning to build on Base: https://www.base.org/build
 - Move history, undo, score tracking across rounds
 - Keyboard navigation with the arrow keys
 - Light and dark themes, remembered between visits
+- Win-streak tracking and a share-result button
+- Installable PWA with offline support (manifest + service worker)
 - Connect to Base Mainnet or Base Sepolia from the page
