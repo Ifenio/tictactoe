@@ -21,6 +21,8 @@ The game rules live in `game.js` as pure functions, covered by
 
 ```sh
 node game.test.js
+node ai.test.js
+node stats.test.js
 ```
 
 ## Base connection
@@ -42,4 +44,9 @@ Built while learning to build on Base: https://www.base.org/build
 - Light and dark themes, remembered between visits
 - Win-streak tracking and a share-result button
 - Installable PWA with offline support (manifest + service worker)
+- Player names, first-player choice, sound effects, and scores saved
+  between visits
+
+See [CHANGELOG.md](CHANGELOG.md) for release notes and
+[CONTRIBUTING.md](CONTRIBUTING.md) to contribute. MIT licensed.
 - Connect to Base Mainnet or Base Sepolia from the page
