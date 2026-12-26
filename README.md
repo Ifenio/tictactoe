@@ -23,7 +23,12 @@ The game rules live in `game.js` as pure functions, covered by
 node game.test.js
 node ai.test.js
 node stats.test.js
+node series.test.js
+node replay.test.js
+node notation.test.js
 ```
+
+Or run everything with `npm test`.
 
 ## Base connection
 
@@ -45,6 +50,8 @@ Built while learning to build on Base: https://www.base.org/build
 - Win-streak tracking and a share-result button
 - Installable PWA with offline support (manifest + service worker)
 - Best-of series mode, blitz timer, and step-by-step game replay
+- Export/import game codes (e.g. `XA1 OB2 XC3`), rematch button,
+  win confetti and a custom accent colour
 - Player names, first-player choice, sound effects, and scores saved
   between visits
 
