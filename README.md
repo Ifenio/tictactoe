@@ -44,6 +44,7 @@ Built while learning to build on Base: https://www.base.org/build
 - Light and dark themes, remembered between visits
 - Win-streak tracking and a share-result button
 - Installable PWA with offline support (manifest + service worker)
+- Best-of series mode, blitz timer, and step-by-step game replay
 - Player names, first-player choice, sound effects, and scores saved
   between visits
 
