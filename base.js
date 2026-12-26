@@ -58,3 +58,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+// Warn when the wallet is connected on a different network than selected.
+async function checkNetwork() {
+  const statusEl = document.getElementById("base-status");
+  if (!window.ethereum || !statusEl) return;
+  try {
+    const chainId = await window.ethereum.request({ method: "eth_chainId" });
+    const network = selectedNetwork();
+    if (chainId !== network.chainId) {
+      statusEl.textContent =
+        "Wallet is on a different network. Click Connect to Base to switch to " +
+        network.chainName + ".";
+    }
+  } catch (e) { /* wallet locked or unavailable */ }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  checkNetwork();
+  const select = document.getElementById("network");
+  if (select) select.addEventListener("change", checkNetwork);
+  if (window.ethereum && window.ethereum.on) {
+    window.ethereum.on("chainChanged", checkNetwork);
+  }
+});
