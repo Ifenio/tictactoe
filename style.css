@@ -118,3 +118,25 @@ input[type="text"] {
   color: #e2e8f0;
 }
 body.light input[type="text"] { background: #fff; color: #0f172a; }
+
+#series { color: #93c5fd; font-weight: 600; min-height: 1.2em; }
+#timer { color: #f87171; font-weight: 700; min-height: 1.2em; }
+#replay-controls { margin-top: 0.75rem; }
+#replay-controls button {
+  padding: 0.5rem 1rem;
+  margin-left: 0.4rem;
+  border: 0;
+  border-radius: 8px;
+  background: #334155;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+#replay-controls button:disabled { opacity: 0.4; cursor: default; }
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
