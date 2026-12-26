@@ -50,10 +50,18 @@
     <p id="timer"></p>
     <p id="announcer" class="visually-hidden" aria-live="polite"></p>
     <button id="reset" type="button">New round</button>
+    <button id="rematch" type="button">Rematch (swap first player)</button>
     <button id="undo" type="button">Undo move</button>
     <button id="theme" type="button">Light theme</button>
     <button id="share" type="button">Share result</button>
     <button id="reset-score" type="button">Reset score</button>
+    <div id="export-controls">
+      <button id="export-game" type="button">Copy game code</button>
+      <input id="import-code" type="text" placeholder="Paste game code e.g. XA1 OB2" />
+      <button id="import-game" type="button">Load game</button>
+    </div>
+    <label>Accent colour <input id="accent" type="color" value="#0052ff" /></label>
+    <canvas id="confetti" aria-hidden="true"></canvas>
     <div id="replay-controls">
       <button id="replay-start" type="button">Replay game</button>
       <button id="replay-prev" type="button" disabled>Previous</button>
@@ -77,6 +85,7 @@
   <script src="sound.js"></script>
   <script src="series.js"></script>
   <script src="replay.js"></script>
+  <script src="notation.js"></script>
   <script src="script.js"></script>
   <script src="base.js"></script>
 </body>
