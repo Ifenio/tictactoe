@@ -4,7 +4,8 @@
 - Best-of series mode, blitz move timer and step-by-step replay
 - Screen-reader announcements for moves and results
 - Wrong-network prompt for the Base wallet connection
-- GitHub Actions CI running the test suites on every push
+- Game export/import codes, rematch button, confetti and accent colour
+- package.json test script, .gitignore and .editorconfig
 
 ## 2026-12-24
 - Win-streak tracking and share-result button
