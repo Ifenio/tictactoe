@@ -1,8 +1,8 @@
 // Offline cache for the game shell. Bump the version when files change.
-const CACHE = "tictactoe-v3";
+const CACHE = "tictactoe-v4";
 const ASSETS = [
   ".", "index.html", "style.css", "game.js", "ai.js",
-  "script.js", "base.js", "stats.js", "sound.js", "series.js", "replay.js", "manifest.json", "icon.svg",
+  "script.js", "base.js", "stats.js", "sound.js", "series.js", "replay.js", "notation.js", "manifest.json", "icon.svg",
 ];
 
 self.addEventListener("install", (event) => {
