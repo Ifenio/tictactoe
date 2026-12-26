@@ -23,6 +23,11 @@ const replayStartEl = document.getElementById("replay-start");
 const replayPrevEl = document.getElementById("replay-prev");
 const replayNextEl = document.getElementById("replay-next");
 const replayExitEl = document.getElementById("replay-exit");
+const rematchEl = document.getElementById("rematch");
+const exportEl = document.getElementById("export-game");
+const importCodeEl = document.getElementById("import-code");
+const importEl = document.getElementById("import-game");
+const accentEl = document.getElementById("accent");
 
 let board = emptyBoard();
 let turn = "X";
@@ -103,11 +108,11 @@ function play(index) {
   if (!next) return;
   snapshots.push({ board, turn, history: history.slice(), score: { ...score }, streak: { ...streak }, series: { ...series }, moves: moves.slice() });
   board = next;
-  history.push(playerName(turn) + " played cell " + (index + 1));
+  history.push(playerName(turn) + " played " + cellName(index));
   moves.push({ player: turn, index });
-  announcerEl.textContent = playerName(turn) + " played cell " + (index + 1);
+  announcerEl.textContent = playerName(turn) + " played " + cellName(index);
   const result = winner(board);
-  if (result) { score[result.player] += 1; streak = updateStreak(streak, result.player); series = recordSeriesWin(series, result.player); playWinSound(); saveStats(); announcerEl.textContent = playerName(result.player) + " wins the round"; }
+  if (result) { score[result.player] += 1; streak = updateStreak(streak, result.player); series = recordSeriesWin(series, result.player); playWinSound(); saveStats(); launchConfetti(); if (navigator.vibrate) navigator.vibrate(80); announcerEl.textContent = playerName(result.player) + " wins the round"; }
   else if (isDraw(board)) { score.draws += 1; streak = updateStreak(streak, "draw"); playDrawSound(); saveStats(); announcerEl.textContent = "The round is a draw"; }
   else { playMoveSound(); turn = turn === "X" ? "O" : "X"; }
   render();
@@ -234,3 +239,72 @@ replayExitEl.addEventListener("click", () => {
   render();
   startTimer();
 });
+
+rematchEl.addEventListener("click", () => {
+  firstPlayerEl.value = firstPlayerEl.value === "X" ? "O" : "X";
+  resetEl.click();
+});
+
+exportEl.addEventListener("click", async () => {
+  if (!moves.length) return;
+  try {
+    await navigator.clipboard.writeText(exportGame(moves));
+    exportEl.textContent = "Copied!";
+    setTimeout(() => { exportEl.textContent = "Copy game code"; }, 1500);
+  } catch (e) { /* clipboard unavailable */ }
+});
+
+importEl.addEventListener("click", () => {
+  const imported = importGame(importCodeEl.value);
+  if (!imported || !imported.length) {
+    announcerEl.textContent = "That game code is not valid";
+    statusEl.textContent = "Invalid game code";
+    return;
+  }
+  board = boardAt(imported, imported.length);
+  moves = imported;
+  history = imported.map((m) => playerName(m.player) + " played " + cellName(m.index));
+  snapshots = [];
+  replayStep = null;
+  const last = imported[imported.length - 1].player;
+  turn = last === "X" ? "O" : "X";
+  render();
+  startTimer();
+});
+
+function applyAccent(colour) {
+  document.documentElement.style.setProperty("--accent", colour);
+  try { localStorage.setItem("tictactoe-accent", colour); } catch (e) {}
+}
+accentEl.addEventListener("input", () => applyAccent(accentEl.value));
+try {
+  const savedAccent = localStorage.getItem("tictactoe-accent");
+  if (savedAccent) { accentEl.value = savedAccent; applyAccent(savedAccent); }
+} catch (e) {}
+
+function launchConfetti() {
+  const canvas = document.getElementById("confetti");
+  if (!canvas || !canvas.getContext) return;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext("2d");
+  const colours = ["#0052ff", "#facc15", "#22c55e", "#ef4444", "#ffffff"];
+  const pieces = Array.from({ length: 80 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * canvas.height * 0.3,
+    size: 5 + Math.random() * 6,
+    speed: 2 + Math.random() * 3,
+    colour: colours[Math.floor(Math.random() * colours.length)],
+  }));
+  const started = Date.now();
+  (function frame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const piece of pieces) {
+      piece.y += piece.speed;
+      ctx.fillStyle = piece.colour;
+      ctx.fillRect(piece.x, piece.y, piece.size, piece.size * 0.6);
+    }
+    if (Date.now() - started < 1800) requestAnimationFrame(frame);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  })();
+}
