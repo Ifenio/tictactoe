@@ -33,11 +33,11 @@ main { text-align: center; }
 .cell.win { background: #14532d; }
 .cell:disabled { cursor: default; }
 
-#reset {
+#reset, #rematch {
   padding: 0.6rem 1.2rem;
   border: 0;
   border-radius: 8px;
-  background: #2563eb;
+  background: var(--accent, #2563eb);
   color: #fff;
   font-weight: 600;
   cursor: pointer;
@@ -140,3 +140,24 @@ body.light input[type="text"] { background: #fff; color: #0f172a; }
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+:root { --accent: #0052ff; }
+#export-controls { margin-top: 0.75rem; }
+#export-controls button {
+  padding: 0.5rem 1rem;
+  margin-left: 0.4rem;
+  border: 0;
+  border-radius: 8px;
+  background: #334155;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+#import-code { min-width: 220px; }
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+input[type="color"] { margin-left: 0.4rem; vertical-align: middle; }
