@@ -26,6 +26,14 @@ node stats.test.js
 node series.test.js
 node replay.test.js
 node notation.test.js
+node achievements.test.js
+node analysis.test.js
+node leaderboard.test.js
+node storage.test.js
+node tournament.test.js
+node openings.test.js
+node wallet.test.js
+node csv.test.js
 ```
 
 Or run everything with `npm test`.
@@ -50,6 +58,9 @@ Built while learning to build on Base: https://www.base.org/build
 - Win-streak tracking and a share-result button
 - Installable PWA with offline support (manifest + service worker)
 - Best-of series mode, blitz timer, and step-by-step game replay
+- Achievements, a local leaderboard, opening names with tips, and
+  move analysis (winning, blocking, fork, centre, corner, edge)
+- Downloadable stats and history as CSV
 - Export/import game codes (e.g. `XA1 OB2 XC3`), rematch button,
   win confetti and a custom accent colour
 - Player names, first-player choice, sound effects, and scores saved
@@ -58,3 +69,6 @@ Built while learning to build on Base: https://www.base.org/build
 See [CHANGELOG.md](CHANGELOG.md) for release notes and
 [CONTRIBUTING.md](CONTRIBUTING.md) to contribute. MIT licensed.
 - Connect to Base Mainnet or Base Sepolia from the page
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for how the code is organised
+and [ROADMAP.md](ROADMAP.md) for what is planned next.
