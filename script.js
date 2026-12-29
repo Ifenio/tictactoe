@@ -28,11 +28,21 @@ const exportEl = document.getElementById("export-game");
 const importCodeEl = document.getElementById("import-code");
 const importEl = document.getElementById("import-game");
 const accentEl = document.getElementById("accent");
+const openingEl = document.getElementById("opening");
+const analysisEl = document.getElementById("analysis");
+const achievementsEl = document.getElementById("achievements");
+const leaderboardEl = document.getElementById("leaderboard");
+const downloadStatsEl = document.getElementById("download-stats");
 
 let board = emptyBoard();
 let turn = "X";
 let saved = defaultStats();
-try { saved = parseStats(localStorage.getItem("tictactoe-stats")); } catch (e) {}
+try {
+  const raw = localStorage.getItem("tictactoe-stats");
+  saved = parseStats(JSON.stringify(unpackState(raw, null) || {}));
+} catch (e) {}
+let leaderboard = [];
+try { leaderboard = unpackState(localStorage.getItem("tictactoe-leaderboard"), []) || []; } catch (e) {}
 let score = saved.score;
 let history = [];
 let snapshots = [];
@@ -50,7 +60,10 @@ function playerName(player) {
 }
 
 function saveStats() {
-  try { localStorage.setItem("tictactoe-stats", serializeStats(score, streak)); } catch (e) {}
+  try {
+    localStorage.setItem("tictactoe-stats", packState(JSON.parse(serializeStats(score, streak))));
+    localStorage.setItem("tictactoe-leaderboard", packState(leaderboard));
+  } catch (e) {}
 }
 
 function render() {
@@ -87,6 +100,13 @@ function render() {
       " · " + playerName("O") + " " + series.O +
       (champion ? " — " + playerName(champion) + " takes the series!" : "")
     : "";
+  openingEl.textContent = moves.length
+    ? openingName(moves) + ". " + openingTip(moves) : "";
+  achievementsEl.innerHTML = evaluateAchievements({ score, streak })
+    .map((a) => "<li>" + (a.unlocked ? "🏆 " : "🔒 ") + a.label + "</li>").join("");
+  leaderboardEl.innerHTML = ranked(leaderboard).slice(0, 5)
+    .map((e) => "<li>" + e.name + ": " + e.wins + "W " + e.draws + "D " + e.losses +
+      "L (" + winRate(e) + "% wins)</li>").join("") || "<li>No finished rounds yet</li>";
   replayPrevEl.disabled = replayStep === null || replayStep === 0;
   replayNextEl.disabled = replayStep === null || replayStep === moves.length;
   replayExitEl.disabled = replayStep === null;
@@ -111,9 +131,13 @@ function play(index) {
   history.push(playerName(turn) + " played " + cellName(index));
   moves.push({ player: turn, index });
   announcerEl.textContent = playerName(turn) + " played " + cellName(index);
+  analysisEl.textContent = "Last move: " + classifyMove(snapshots[snapshots.length - 1].board, index, turn);
   const result = winner(board);
-  if (result) { score[result.player] += 1; streak = updateStreak(streak, result.player); series = recordSeriesWin(series, result.player); playWinSound(); saveStats(); launchConfetti(); if (navigator.vibrate) navigator.vibrate(80); announcerEl.textContent = playerName(result.player) + " wins the round"; }
-  else if (isDraw(board)) { score.draws += 1; streak = updateStreak(streak, "draw"); playDrawSound(); saveStats(); announcerEl.textContent = "The round is a draw"; }
+  if (result) { score[result.player] += 1; streak = updateStreak(streak, result.player); series = recordSeriesWin(series, result.player);
+    leaderboard = recordResult(leaderboard, playerName(result.player), "win");
+    leaderboard = recordResult(leaderboard, playerName(result.player === "X" ? "O" : "X"), "loss"); playWinSound(); saveStats(); launchConfetti(); if (navigator.vibrate) navigator.vibrate(80); announcerEl.textContent = playerName(result.player) + " wins the round"; }
+  else if (isDraw(board)) { score.draws += 1;
+    leaderboard = recordResult(recordResult(leaderboard, playerName("X"), "draw"), playerName("O"), "draw"); streak = updateStreak(streak, "draw"); playDrawSound(); saveStats(); announcerEl.textContent = "The round is a draw"; }
   else { playMoveSound(); turn = turn === "X" ? "O" : "X"; }
   render();
   startTimer();
@@ -166,6 +190,7 @@ resetScoreEl.addEventListener("click", () => {
   score = fresh.score;
   streak = fresh.streak;
   series = emptySeries();
+  leaderboard = [];
   saveStats();
   render();
 });
@@ -308,3 +333,13 @@ function launchConfetti() {
     else ctx.clearRect(0, 0, canvas.width, canvas.height);
   })();
 }
+
+downloadStatsEl.addEventListener("click", () => {
+  const blob = new Blob([statsToCsv(score, streak) + "\n" + historyToCsv(history)],
+    { type: "text/csv" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "tictactoe-stats.csv";
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
