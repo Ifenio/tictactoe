@@ -1,11 +1,11 @@
 {
   "name": "tictactoe-on-base",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "A tic-tac-toe game with a Base wallet connection, built by Ifenio.",
   "private": true,
   "license": "MIT",
   "scripts": {
-    "test": "node game.test.js && node ai.test.js && node stats.test.js && node series.test.js && node replay.test.js && node notation.test.js",
+    "test": "node game.test.js && node ai.test.js && node stats.test.js && node series.test.js && node replay.test.js && node notation.test.js && node achievements.test.js && node analysis.test.js && node leaderboard.test.js && node storage.test.js && node tournament.test.js && node openings.test.js && node wallet.test.js && node csv.test.js",
     "start": "python3 -m http.server"
   }
 }
