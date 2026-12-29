@@ -1,0 +1,11 @@
+const assert = require("assert");
+const { recordResult, winRate, ranked } = require("./leaderboard");
+let entries = [];
+entries = recordResult(entries, "Ada", "win");
+entries = recordResult(entries, "Ada", "draw");
+entries = recordResult(entries, "Bola", "win");
+entries = recordResult(entries, "Bola", "win");
+assert.strictEqual(winRate(entries[0]), 50);
+assert.strictEqual(ranked(entries)[0].name, "Bola");
+assert.strictEqual(recordResult([], "  ", "loss")[0].name, "Player");
+console.log("All leaderboard tests passed.");
