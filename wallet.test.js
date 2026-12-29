@@ -1,0 +1,10 @@
+const assert = require("assert");
+const { isValidAddress, shortenAddress, explorerAddressUrl } = require("./wallet");
+const addr = "0x" + "a".repeat(40);
+assert.strictEqual(isValidAddress(addr), true);
+assert.strictEqual(isValidAddress("0x123"), false);
+assert.strictEqual(shortenAddress(addr), "0xaaaa…aaaa");
+assert.strictEqual(explorerAddressUrl(addr, "mainnet"), "https://basescan.org/address/" + addr);
+assert.strictEqual(explorerAddressUrl(addr, "sepolia"), "https://sepolia.basescan.org/address/" + addr);
+assert.strictEqual(explorerAddressUrl("nope"), null);
+console.log("All wallet tests passed.");
