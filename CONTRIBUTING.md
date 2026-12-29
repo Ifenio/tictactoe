@@ -26,3 +26,10 @@ node stats.test.js
 - Keep changes small and focused, one feature or fix per pull request.
 - Add or update tests when you change game, AI or stats logic.
 - Wallet code must never send a transaction without explicit user action.
+
+## Running tests
+
+Run the full suite with `npm test`. New logic should live in a small
+pure module with a matching `*.test.js` file, following the existing
+pattern, and the new suite should be added to the `test` script in
+`package.json`.
