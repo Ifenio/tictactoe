@@ -44,8 +44,12 @@ async function connectToBase(statusEl) {
     }
   }
   const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
-  const short = accounts[0].slice(0, 6) + "…" + accounts[0].slice(-4);
-  statusEl.textContent = "Connected to " + network.chainName + ": " + short;
+  const account = accounts[0];
+  const short = typeof shortenAddress === "function" ? shortenAddress(account) : account;
+  const explorer = typeof explorerAddressUrl === "function"
+    ? explorerAddressUrl(account, network === BASE_SEPOLIA ? "sepolia" : "mainnet") : null;
+  statusEl.innerHTML = "Connected to " + network.chainName + ": " +
+    (explorer ? '<a href="' + explorer + '" target="_blank" rel="noopener">' + short + "</a>" : short);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
