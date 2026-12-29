@@ -1,0 +1,13 @@
+const assert = require("assert");
+const { evaluateAchievements } = require("./achievements");
+const fresh = evaluateAchievements({ score: { X: 0, O: 0, draws: 0 }, streak: { player: null, count: 0 } });
+assert.ok(fresh.every((a) => !a.unlocked));
+const seasoned = evaluateAchievements({ score: { X: 6, O: 2, draws: 5 }, streak: { player: "X", count: 3 } });
+const byId = Object.fromEntries(seasoned.map((a) => [a.id, a.unlocked]));
+assert.strictEqual(byId["first-win"], true);
+assert.strictEqual(byId["five-wins"], true);
+assert.strictEqual(byId["ten-games"], true);
+assert.strictEqual(byId["hat-trick"], true);
+assert.strictEqual(byId["peacemaker"], true);
+assert.strictEqual(byId.century, false);
+console.log("All achievements tests passed.");
