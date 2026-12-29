@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29 (v2.0.0)
+- Achievements, local leaderboard and CSV stats download
+- Opening names with tips and per-move analysis
+- Versioned storage with migration, tournament bracket helpers
+- Wallet address helpers with Base explorer links
+- Offline and 404 pages, richer PWA manifest
+- Architecture, roadmap and security docs, issue and PR templates
+
 ## 2026-12-26
 - Best-of series mode, blitz move timer and step-by-step replay
 - Screen-reader announcements for moves and results
