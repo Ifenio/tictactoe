@@ -161,3 +161,30 @@ body.light input[type="text"] { background: #fff; color: #0f172a; }
   z-index: 10;
 }
 input[type="color"] { margin-left: 0.4rem; vertical-align: middle; }
+
+#opening, #analysis { color: #cbd5e1; min-height: 1.2em; }
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+.card {
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 12px;
+  padding: 1rem;
+}
+.card ul, .card ol { margin: 0.5rem 0; padding-left: 1.2rem; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--accent, #0052ff);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+@media print {
+  button, select, input, #confetti { display: none !important; }
+  body { background: #fff; color: #000; }
+}
