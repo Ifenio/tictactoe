@@ -7,6 +7,22 @@
   "background_color": "#0f172a",
   "theme_color": "#0052ff",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "shortcuts": [
+    {
+      "name": "New round",
+      "short_name": "Play",
+      "url": ".",
+      "description": "Start a new tic-tac-toe round"
+    }
   ]
 }
