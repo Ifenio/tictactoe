@@ -48,6 +48,8 @@
     <p id="streak"></p>
     <p id="series"></p>
     <p id="timer"></p>
+    <p id="opening"></p>
+    <p id="analysis"></p>
     <p id="announcer" class="visually-hidden" aria-live="polite"></p>
     <button id="reset" type="button">New round</button>
     <button id="rematch" type="button">Rematch (swap first player)</button>
@@ -78,6 +80,17 @@
     <p id="base-status">Built for the Base ecosystem.</p>
     <h2>Move history</h2>
     <ol id="history"></ol>
+    <section class="dashboard">
+      <div class="card">
+        <h2>Achievements</h2>
+        <ul id="achievements"></ul>
+      </div>
+      <div class="card">
+        <h2>Local leaderboard</h2>
+        <ol id="leaderboard"></ol>
+        <button id="download-stats" type="button">Download stats (CSV)</button>
+      </div>
+    </section>
   </main>
   <script src="game.js"></script>
   <script src="ai.js"></script>
@@ -86,6 +99,13 @@
   <script src="series.js"></script>
   <script src="replay.js"></script>
   <script src="notation.js"></script>
+  <script src="achievements.js"></script>
+  <script src="analysis.js"></script>
+  <script src="leaderboard.js"></script>
+  <script src="storage.js"></script>
+  <script src="openings.js"></script>
+  <script src="wallet.js"></script>
+  <script src="csv.js"></script>
   <script src="script.js"></script>
   <script src="base.js"></script>
 </body>
