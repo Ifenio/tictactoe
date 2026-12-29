@@ -1,0 +1,13 @@
+const assert = require("assert");
+const { classifyMove, threatsFor } = require("./analysis");
+const empty = Array(9).fill(null);
+assert.strictEqual(classifyMove(empty, 4, "X"), "centre");
+assert.strictEqual(classifyMove(empty, 0, "X"), "corner");
+assert.strictEqual(classifyMove(empty, 1, "X"), "edge");
+const almost = ["X", "X", null, "O", "O", null, null, null, null];
+assert.strictEqual(classifyMove(almost, 2, "X"), "winning move");
+assert.strictEqual(classifyMove(almost, 5, "X"), "blocking move");
+assert.deepStrictEqual(threatsFor(almost, "X"), [2]);
+const forkBoard = ["X", null, null, null, "O", null, null, null, "X"];
+assert.strictEqual(classifyMove(forkBoard, 2, "X"), "fork");
+console.log("All analysis tests passed.");
